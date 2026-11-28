@@ -1,5 +1,3 @@
-"""Điểm vào CLI và agent của package poirot."""
-
 import sys
 
 from . import __version__
