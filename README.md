@@ -84,11 +84,3 @@ poirot/
 ```
 
 Mã thực thi nằm trong `poirot/`; `commands/` và `skills/` chứa hướng dẫn cho môi trường AI. Không tự động đăng ký các lệnh slash khi cài package Python.
-
-## Thứ tự đọc để hiểu dự án
-
-1. [Cài đặt và chạy](docs/SETUP.md).
-2. [Bản đồ kiến trúc và luồng xử lý](docs/ARCHITECTURE.md).
-3. [Quy ước agent](AGENTS.md) và [danh mục command](commands/README.md).
-4. `poirot/engine.py` → `poirot/brain.py` → các công cụ được gọi.
-5. [Khả năng và giới hạn](docs/CAPABILITY-GAPS.md), rồi đối chiếu mã và test thực tế.
