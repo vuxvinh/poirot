@@ -6,7 +6,7 @@ Tên repo và lệnh terminal: `poirot`. Package Python: `poirot`.
 
 poirot kết hợp hướng dẫn cho AI agent với mã Python và shell để thu thập thông tin mục tiêu, kiểm thử, xác minh bằng chứng và soạn bản nháp báo cáo. Bản này chạy bằng mã trong chính repo của bạn.
 
-## Bắt đầu từ mã nguồn của bạn
+## Cài đặt
 
 Yêu cầu: Python 3.10 trở lên. Mở terminal tại thư mục có tệp `pyproject.toml`:
 
