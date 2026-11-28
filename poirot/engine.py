@@ -204,7 +204,7 @@ def _get_brain(provider: str | None = None):
 
 def _run_shell(cmd: list[str], cwd: str | None = None, timeout: int = 3600,
                env: dict | None = None) -> tuple[bool, str]:
-    """Chạy lệnh với đầu ra trực tiếp, trả thành công và combined_output. Nhận danh sách argv, không dùng chuỗi shell; xem finding #5, SECURITY-REVIEW-2026-08-22.md về chèn target qua f-string với shell=True. Nếu có env thì gộp đè lên môi trường hiện tại."""
+    """Chạy lệnh với đầu ra trực tiếp, trả thành công và combined_output. Nhận danh sách argv, không dùng chuỗi shell;"""
     proc_env = {**os.environ, **env} if env else None
     try:
         proc = subprocess.Popen(
@@ -723,7 +723,7 @@ def main():
     argv = _normalize_cli_argv(sys.argv[1:])
     parser = argparse.ArgumentParser(
         prog="poirot",
-        description="poirot — trợ lý kiểm thử bảo mật bằng AI, chạy từ mã nguồn của bạn",
+        description="poirot — trợ lý kiểm thử bảo mật bằng AI",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=textwrap.dedent("""
         Chạy trực tiếp từ mã nguồn:
@@ -734,7 +734,7 @@ def main():
           python -m pip install -e .
           poirot setup
 
-        Tài liệu: README.md và docs/SETUP.md trong bản poirot của bạn.
+        Tài liệu: README.md và docs/SETUP.md
         """),
     )
     parser.add_argument("--provider", "-p",
