@@ -1,0 +1,11 @@
+{
+  "_comment": "Sao chép tệp này thành .private/<target>.json, điền thông tin phiên của bạn rồi chạy hunt.py với --auth-file trỏ đến tệp đó. Thư mục .private/ đã được gitignore, nên Git bỏ qua nội dung trong thư mục này.",
+  "cookie": "session=PUT_YOUR_SESSION_COOKIE_HERE",
+  "bearer": "PUT_YOUR_JWT_HERE_WITHOUT_THE_BEARER_PREFIX",
+  "api_key": "PUT_YOUR_API_KEY_HERE",
+  "api_key_header": "X-API-Key",
+  "headers": [
+    "X-Org-Id: 42",
+    "X-CSRF-Token: PUT_CSRF_TOKEN_HERE"
+  ]
+}

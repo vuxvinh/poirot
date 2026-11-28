@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "burp": {
+      "command": "java",
+      "args": ["-jar", "burp-mcp-server.jar"],
+      "env": {
+        "BURP_API_URL": "http://localhost:1337",
+        "BURP_API_KEY": "${BURP_API_KEY}"
+      }
+    }
+  },
+  "_comment": "Đưa mục cấu hình này vào phần mcpServers của .claude/settings.json. Đặt biến môi trường BURP_API_KEY trước khi chạy."
+}

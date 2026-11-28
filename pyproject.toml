@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poirot"
+version = "0.1.0"
+description = "poirot - tro ly kiem thu bao mat bang AI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSES/UPSTREAM-MIT.txt" }
+dependencies = ["requests>=2.32.3"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.28"]
+test = ["pytest>=8.3.2"]
+
+[project.scripts]
+poirot = "poirot.__main__:main"
+poirot-agent = "poirot.__main__:agent_main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "LICENSES/*.txt"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["poirot*"]
+exclude = ["*.__pycache__*", "poirot.recon*", "poirot.findings*", "poirot.reports*"]
+
+[tool.setuptools.package-data]
+poirot = ["**/*.md", "**/*.py", "**/*.sh", "**/*.js", "**/*.json", "**/*.txt"]

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "poirot": {
+      "command": "poirot",
+      "args": ["mcp", "serve"],
+      "env": {
+        "POIROT_MCP_APPROVE": "0"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mcp": {
+    "poirot": {
+      "type": "local",
+      "enabled": true,
+      "command": ["poirot", "mcp", "serve"],
+      "environment": {
+        "POIROT_MCP_APPROVE": "0"
+      }
+    }
+  }
+}
