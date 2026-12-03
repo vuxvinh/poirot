@@ -716,7 +716,7 @@ Các mẫu nhận diện: `@@version` cho MSSQL/MySQL, `version()` cho PostgreSQ
 
 ### Mười nhóm AI agent theo bảng ASI của repo
 
-Bảng dưới phản ánh quy ước được repo dùng; tài liệu gốc chọn `skills/llm-redteam/SKILL.md` làm nơi đối chiếu thống nhất.
+Bảng dưới phản ánh quy ước được repo dùng.
 
 | ID | Nhóm | Cần kiểm tra |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 Tài liệu có nhiều đoạn shell để sao chép vào terminal, nhất là lúc người dùng cần cài công cụ thiếu. Nếu đường dẫn sai, họ sẽ gặp No such file or directory ngay khi đang cần hướng dẫn.
 
-Repo có bố trí hỗn hợp: install_tools.sh ở gốc, còn phần lớn công cụ trong poirot/tools/, thường được tài liệu viết ngắn thành tools/. Test kiểm tra đường dẫn trong lệnh có thể gọi như bash foo.sh hoặc ./foo.sh có khớp file thật theo quy ước tiền tố hoặc tại gốc repo hay không.
+Các công cụ trong poirot/tools/ đôi khi được tài liệu viết ngắn thành tools/. Test kiểm tra đường dẫn trong lệnh có thể gọi như bash foo.sh hoặc ./foo.sh có khớp file thật theo quy ước tiền tố hoặc tại gốc repo hay không.
 
 Không kiểm tra thư mục được tạo lúc chạy, chẳng hạn poirot/memory/leads/ do lead_board.py tạo ở lần ingest đầu: việc thư mục đó chưa tồn tại trong checkout là bình thường.
 """

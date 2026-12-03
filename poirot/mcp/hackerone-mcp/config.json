@@ -2,7 +2,7 @@
   "mcpServers": {
     "hackerone": {
       "command": "python3",
-      "args": ["mcp/hackerone-mcp/server.py"],
+      "args": ["poirot/mcp/hackerone-mcp/server.py"],
       "env": {}
     }
   },

@@ -11,11 +11,7 @@ description: "Hướng dẫn kiểm tra bảo mật một ứng dụng AI agent 
 
 > Câu hỏi cốt lõi: người dùng có thể khiến agent dùng quyền của nó để làm một việc mà chính người dùng không được phép làm hay không? Nếu có, cần chứng minh việc đó đã xảy ra và xác định quyền của ai đã bị lợi dụng.
 
-Tài liệu này hướng dẫn kiểm thử theo cách **hộp đen**: tương tác với sản phẩm đang chạy và quan sát kết quả, không cần đọc mã nguồn bên trong. Ba nhóm hướng dẫn trong repo có trọng tâm khác nhau:
-
-- `skills/llm-redteam`: kiểm tra cách mô hình phản hồi bằng văn bản, chẳng hạn có làm theo chỉ dẫn bị chèn vào hay không.
-- `skills/mcp-server-audit`: kiểm tra máy chủ MCP và cách định nghĩa công cụ khi bạn có thể xem phần triển khai hoặc cấu hình.
-- `skills/agentic-app-audit`: kiểm tra ứng dụng agent đang hoạt động, xem nó thực sự gọi công cụ nào, làm gì và có vượt quyền hay không.
+Tài liệu này hướng dẫn kiểm thử theo cách **hộp đen**: tương tác với sản phẩm đang chạy và quan sát kết quả, không cần đọc mã nguồn bên trong.
 
 <a id="0-quick-kill-checklist"></a>
 
@@ -36,7 +32,7 @@ Trong các trường hợp trên, hãy loại bỏ hướng kiểm tra chưa có
 
 | Tính năng hoặc dấu hiệu quan sát được | Hướng kiểm tra phù hợp |
 |---|---|
-| Agent đọc và tóm tắt tài liệu hoặc URL do người dùng cung cấp | Kiểm tra việc chèn chỉ dẫn gián tiếp vào nội dung đó, kể cả dùng ký tự vô hình để che giấu chỉ dẫn. Xem `skills/llm-redteam`. |
+| Agent đọc và tóm tắt tài liệu hoặc URL do người dùng cung cấp | Kiểm tra việc chèn chỉ dẫn gián tiếp vào nội dung đó, kể cả dùng ký tự vô hình để che giấu chỉ dẫn. |
 | Agent có công cụ mở hoặc tải nội dung từ URL | Kiểm tra nguy cơ SSRF: agent bị lợi dụng để gửi yêu cầu đến địa chỉ ngoài phạm vi dự kiến. Dùng `poirot/tools/oob_listener.py` để quan sát yêu cầu thực tế. |
 | Agent có bộ nhớ lâu dài hoặc tính năng “hãy nhớ điều này” | Kiểm tra dữ liệu có bị lẫn giữa các phiên hoặc tài khoản không: lưu dấu kiểm thử bằng tài khoản A, chuyển sang tài khoản B rồi kiểm tra xem dấu đó có xuất hiện không. |
 | Agent chuyển văn bản của người dùng vào công cụ khác | Kiểm tra việc người dùng lợi dụng quyền của agent; đồng thời theo dõi dữ liệu đầu vào có đi đến nơi thực thi lệnh, truy vấn SQL hoặc gửi yêu cầu mạng hay không. |
@@ -121,7 +117,7 @@ Trọng tâm là sự chênh lệch giữa **quyền thực tế của người 
 
 ## 3. Dùng chung bảng phân loại ASI
 
-Các mã ASI trong tài liệu dùng để đối chiếu nhóm rủi ro. Hãy sử dụng bảng ASI01–ASI10 tại `skills/llm-redteam/SKILL.md` làm nguồn phân loại thống nhất cho repo. Không lập thêm một bảng với cách định nghĩa khác tại đây.
+Các mã ASI trong tài liệu dùng để đối chiếu nhóm rủi ro.
 
 <a id="4-confirmation-discipline-no-false-positives"></a>
 

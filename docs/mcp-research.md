@@ -2,7 +2,7 @@
 
 # Ghi chú khảo sát MCP cho poirot
 
-Đây là bản khảo sát từ nguồn chính thức ngày **2026-09-17**, phục vụ việc triển khai `mcp/poirot-mcp/`. Các nhận định về phiên bản và hiện trạng repo bên dưới phản ánh tài liệu tại thời điểm khảo sát.
+Đây là bản khảo sát từ nguồn chính thức ngày **2026-09-17**, phục vụ việc triển khai `poirot/mcp/poirot-mcp/`. Các nhận định về phiên bản và hiện trạng repo bên dưới phản ánh tài liệu tại thời điểm khảo sát.
 
 <a id="protocol"></a>
 
@@ -94,7 +94,7 @@ Tasks là phần mở rộng `io.modelcontextprotocol/tasks`, không phải tín
 ## Kết quả đọc repo tại thời điểm khảo sát
 
 - Chưa có máy chủ MCP riêng của poirot; mới có cấu hình client Burp/Caido và CLI/API HackerOne.
-- Đề xuất thêm `mcp/poirot-mcp/` cạnh các tích hợp đang có, không thay thế chúng.
+- Đề xuất thêm `poirot/mcp/poirot-mcp/` cạnh các tích hợp đang có, không thay thế chúng.
 - Công cụ chủ động phải đi qua `ScopeChecker` và `AutopilotGuard` của luồng agent, không gọi thẳng `engine.py` hoặc `hunt.py` để bỏ các lớp kiểm soát.
 - Máy chủ tìm thấy chưa tự có quyền kiểm thử. RateLimiter đã có nhưng khi khảo sát chưa được gọi trong `check_request`.
 

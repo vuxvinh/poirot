@@ -106,7 +106,7 @@ Không có thông tin phiên thì mảng rỗng, hành vi không đổi. Chạy 
 
 ## Theo dõi yêu cầu theo phiên
 
-Mỗi yêu cầu đi qua `memory/audit_log.py` được ghi kèm `session_id`, cùng mã hash 12 ký tự nói trên. Không ghi trực tiếp giá trị cookie hoặc token.
+Mỗi yêu cầu đi qua `poirot/memory/audit_log.py` được ghi kèm `session_id`, cùng mã hash 12 ký tự nói trên. Không ghi trực tiếp giá trị cookie hoặc token.
 
 ```bash
 jq -r 'select(.session_id) | "\(.session_id) \(.method) \(.url)"' \

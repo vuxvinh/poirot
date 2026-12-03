@@ -88,7 +88,7 @@ bằng chứng của hành động (ev-…)
 
 `provenance_for(finding_id)` trả các bản ghi liên quan theo thứ tự nhật ký. `export_bundle(..., finding_id=)` sử dụng tập đó. Chỉ gắn `validation.json` khi `finding_id` trùng. Thiếu liên kết khiến `provenance_ok` là false và có danh sách `errors`; `strict=True` ném `EvidenceError`.
 
-Các tệp xác minh/báo cáo từ CLI cũ, `tools/validate.py` và `brain.py`, chưa tự ghi `evidence_ids`. Bundle là nơi nối chúng. Manifest bên trong trình viết báo cáo thuộc giai đoạn xác minh/báo cáo sau này.
+Các tệp xác minh/báo cáo từ CLI cũ, `poirot/tools/validate.py` và `brain.py`, chưa tự ghi `evidence_ids`. Bundle là nơi nối chúng. Manifest bên trong trình viết báo cáo thuộc giai đoạn xác minh/báo cáo sau này.
 
 <a id="integrity"></a>
 

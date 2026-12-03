@@ -1,4 +1,4 @@
-include README.md AGENTS.md CLAUDE.md SKILL.md LICENSE
+include README.md AGENTS.md CLAUDE.md SKILL.md
 recursive-include LICENSES *.txt
 recursive-include docs *.md *.json
 recursive-include commands *.md
@@ -6,7 +6,6 @@ recursive-include skills *.md *.json *.py *.sh *.txt
 recursive-include rules *.md
 recursive-include hooks *.md *.json *.sh
 recursive-include scripts *.md *.py *.sh
-recursive-include web3 *.md *.sol *.toml
 global-exclude __pycache__ *.py[cod] .env .env.*
 prune .venv
 prune build

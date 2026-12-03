@@ -2,7 +2,7 @@
 
 # Cấu trúc dữ liệu cho sự kiện nghiên cứu — Bước 5
 
-Thiết kế xuất phát từ việc khảo sát khả năng ghi nhận kinh nghiệm và đóng góp của người kiểm thử. Quyết định là mở rộng `memory/schemas.py` lên schema **v2**. Sự kiện nghiên cứu nằm trong trường `research` tùy chọn của nhật ký; có thể bổ sung tệp tình huống `research_case` tại máy. Không tạo kho bộ nhớ thứ hai. Phiên bản đầu của tính năng chưa chia sẻ lên cộng đồng.
+Thiết kế xuất phát từ việc khảo sát khả năng ghi nhận kinh nghiệm và đóng góp của người kiểm thử. Quyết định là mở rộng `poirot/memory/schemas.py` lên schema **v2**. Sự kiện nghiên cứu nằm trong trường `research` tùy chọn của nhật ký; có thể bổ sung tệp tình huống `research_case` tại máy. Không tạo kho bộ nhớ thứ hai. Phiên bản đầu của tính năng chưa chia sẻ lên cộng đồng.
 
 <a id="principles"></a>
 
@@ -138,9 +138,7 @@ Ví dụ giữ nguyên tên trường và giá trị để có thể đối chi�
 
 ## Tệp tình huống `research_case`
 
-Ưu tiên lưu tại `hunt-memory/cases/<case_id>.json`. Chỉ đưa bản đã loại thông tin nhạy cảm vào `tests/fixtures/research_cases/` khi đóng góp.
-
-Ánh xạ đến `.github/ISSUE_TEMPLATE/false_positive.md`: mục flagged thành candidate; mục why thành counter_evidence và reason; mục Kill Signal thành kill_signal.
+Ưu tiên lưu tại `hunt-memory/cases/<case_id>.json`. Chỉ đóng góp bản đã loại thông tin nhạy cảm.
 
 <a id="hook-points"></a>
 
@@ -148,12 +146,12 @@ Ví dụ giữ nguyên tên trường và giá trị để có thể đối chi�
 
 | Điểm tích hợp | Vị trí |
 |---|---|
-| Hàm tạo đối tượng theo schema | `memory/schemas.py`. |
+| Hàm tạo đối tượng theo schema | `poirot/memory/schemas.py`. |
 | Lưu kết quả xác minh | `poirot/tools/validate.py:write_validation_json`. |
 | Ghi nhớ | `commands/remember.md`; khôi phục hàm mỏng ghi nối nhật ký. |
 | Vòng đời manh mối | `poirot/tools/lead_board.py` với touch/add/ingest. |
 | Kiểm thử hồi quy báo nhầm | `tests/test_false_positives.py`. |
-| Xoay và dọn tệp | `memory/rotation.py`, `poirot/tools/memory_gc.py`. |
+| Xoay và dọn tệp | `poirot/memory/rotation.py`, `poirot/tools/memory_gc.py`. |
 
 <a id="migration-v1-→-v2"></a>
 
@@ -185,7 +183,7 @@ Không tạo cơ sở dữ liệu bộ nhớ thứ hai, chia sẻ cộng đồng
 
 1. Ghi `false_positive` thành giá trị result hay chỉ dùng rejected kèm sự kiện? Thiết kế chọn cả hai.
 2. Lưu tình huống tại hunt-memory/cases và chỉ đưa fixture vào repo khi đóng góp?
-3. Khôi phục API ghi nối nhỏ trong `memory/hunt_journal.py` hay chỉ điều khiển bằng prompt?
+3. Khôi phục API ghi nối nhỏ trong `poirot/memory/hunt_journal.py` hay chỉ điều khiển bằng prompt?
 4. Sau xác minh thất bại, tự hỏi người dùng về báo nhầm hay yêu cầu `--fp` rõ ràng?
 5. Thêm `finding_id` tùy chọn vào bảng manh mối ngay trong đợt này?
 6. Có hash tên mục tiêu trong bản xuất research_case dù chỉ lưu tại máy?

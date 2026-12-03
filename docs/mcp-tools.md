@@ -33,4 +33,4 @@ Bảng dưới đây cho biết tính chất của từng công cụ và có c�
 
 Để xem danh sách do phiên bản đang chạy cung cấp, dùng `poirot mcp tools`.
 
-Các công cụ này sử dụng lại những thành phần sẵn có: `poirot/tools/recon_engine.sh`, `poirot/tools/hunt.py`, `poirot/tools/validate.py`, `poirot/tools/lead_board.py`, `memory/*` và `mcp/hackerone-mcp/`.
+Các công cụ này sử dụng lại những thành phần sẵn có: `poirot/tools/recon_engine.sh`, `poirot/tools/hunt.py`, `poirot/tools/validate.py`, `poirot/tools/lead_board.py`, `memory/*` và `poirot/mcp/hackerone-mcp/`.

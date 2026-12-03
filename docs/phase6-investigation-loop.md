@@ -13,7 +13,7 @@ Bộ máy kiểm thử đã lưu các thành phần sau:
 - `agent_session.json`: các bước đã hoàn thành (`completed_steps`), số bước (`step_count`), thời điểm lưu (`saved_at`) và danh sách phát hiện (`findings_log`). Mỗi phát hiện có ID, ID bằng chứng cha, công cụ, mức độ, nội dung và thời gian. Tệp này chưa lưu trạng thái xác minh, cờ loại bỏ manh mối hay hành động tiếp theo.
 - `agent_trace.jsonl`: nhật ký hoạt động.
 - `evidence.jsonl`: chuỗi bằng chứng từ Giai đoạn 3, có thể kiểm tra bằng `verify_chain()`.
-- `validation.json`: chỉ được tạo khi có người chạy `tools/validate.py`. Vòng lặp săn lỗi không tự tạo tệp này.
+- `validation.json`: chỉ được tạo khi có người chạy `poirot/tools/validate.py`. Vòng lặp săn lỗi không tự tạo tệp này.
 - `memory/leads/<target>.jsonl`: bảng manh mối ghi cả các mục đã loại bỏ và tạm gác. Dịch vụ điều khiển chưa truy cập được bảng này.
 - Báo cáo: nằm ở những tệp riêng, ngoài các bản ghi kể trên.
 
@@ -58,7 +58,7 @@ Kiểm tra phạm vi, bắt đầu, dừng, gửi chỉ dẫn điều chỉnh, t
 
 ## Kiểm thử
 
-`tests/test_investigation_loop.py` kiểm tra luồng kết nối bằng dữ liệu mô phỏng tại máy, không dùng mục tiêu thật:
+Các tình huống kiểm thử được ghi nhận cho giai đoạn này gồm:
 
 - Kiểm tra phạm vi → bắt đầu → hoạt động → phát hiện → bằng chứng → kiểm tra chuỗi → trạng thái xác minh.
 - Bí mật trong header của yêu cầu được che trong bản ghi bằng chứng.

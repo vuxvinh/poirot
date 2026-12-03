@@ -75,7 +75,6 @@ TARGET=$(echo "$TARGET" | sed -E 's|^https?://github\.com/||' | sed 's|/$||' | s
 # Kiểm tra sisakulint đã cài.
 if ! command -v sisakulint &>/dev/null; then
     log_err "sisakulint not found."
-    log_err "Install: bash install_tools.sh"
     log_err "Or manually: https://github.com/sisaku-security/sisakulint/releases"
     exit 1
 fi

@@ -123,4 +123,4 @@ Gợi ý phối hợp của nguồn: SaaS hiện đại dùng cewler + hashcat t
 
 ## Các hướng dẫn liên quan
 
-bug-bounty cho luồng tổng; web2-recon để tìm điểm đăng nhập; triage-validation để kiểm tra phát hiện trước báo cáo; report-writing cho cách mô tả chuỗi liên quan đến tài khoản.
+bug-bounty cho luồng tổng; web2-recon để tìm điểm đăng nhập; triage-validation để kiểm tra phát hiện trước báo cáo.

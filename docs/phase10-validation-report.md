@@ -8,7 +8,7 @@ Một phát hiện vẫn được coi là quan sát cho đến khi công cụ x�
 
 ## Những thành phần đã có trước đó
 
-`tools/validate.py` là công cụ xác minh có tương tác với người dùng. Nó ghi `validation.json` gồm:
+`poirot/tools/validate.py` là công cụ xác minh có tương tác với người dùng. Nó ghi `validation.json` gồm:
 
 - Trạng thái: chỉ là `validated_finding` khi vượt qua đủ bốn bước kiểm tra; trường hợp khác là `scanner_hit`.
 - Bốn kết quả kiểm tra: `is_real`, `in_scope`, `exploitable` và `not_duplicate`.

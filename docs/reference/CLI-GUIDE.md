@@ -135,14 +135,13 @@ Bạn chọn mục tiêu → recon thu dữ liệu → hunt kiểm tra → valid
 
 | Thư mục/tệp | Cách hiểu |
 |---|---|
-| skills/ | Các nhóm kiến thức/phương pháp, gồm quy trình, recon, nhóm lỗi, arsenal, triage, report, Web3/token, credential và reverse |
+| skills/ | Các nhóm kiến thức/phương pháp, gồm quy trình, recon, nhóm lỗi, arsenal, triage, GraphQL, credential và reverse |
 | commands/ | File mô tả các lệnh tác vụ |
 | poirot/agents/ | Chín vai trò agent |
 | poirot/tools/ | hunt.py, recon_engine.sh, vuln_scanner.sh, validate.py và scanner/helper |
 | poirot/memory/ | Module lưu mẫu lỗi, nhật ký kiểm toán, lược đồ và luân chuyển dữ liệu |
 | rules/ | Quy tắc kiểm thử/báo cáo |
 | tests/ | Bộ kiểm thử hồi quy pytest |
-| web3/ | Tài liệu học và thực hành audit hợp đồng |
 | poirot/mcp/ | Server repo và tích hợp Burp/Caido/HackerOne |
 | poirot/wordlists/ | Dữ liệu đường dẫn/tham số, nguồn tra cứu |
 | scripts/ | Dork runner và điều phối full hunt |

@@ -78,7 +78,6 @@ poirot/
 ├── docs/                 # Hướng dẫn và tài liệu kỹ thuật
 │   └── reference/        # Tài liệu tham khảo
 ├── tests/                # Kiểm thử
-├── web3/                 # Tài liệu và tài nguyên Web3
 ├── LICENSES/             # Các tệp giấy phép
 └── AGENTS.md             # Quy ước dành cho trợ lý làm việc trong repo
 ```

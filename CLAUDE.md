@@ -15,19 +15,11 @@ Skill là tài liệu hướng dẫn agent cách hiểu vấn đề, chọn phé
 | `skills/web2-recon/` | Tìm tên miền con, host sống, URL, công nghệ và tín hiệu nuclei. |
 | `skills/web2-vuln-classes/` | Nguyên nhân, ví dụ và điều kiện xác nhận các nhóm Web2; bảng biến thể SSRF/redirect/upload/AI. |
 | `skills/security-arsenal/` | Payload, cách đối chiếu bộ lọc, gf, wordlist và tiêu chí đủ báo cáo. |
-| `skills/web3-audit/` | Mười nhóm hợp đồng, lựa chọn mục tiêu và mẫu test PoC Foundry. |
-| `skills/meme-coin-audit/` | Hidden mint, authority, honeypot, phí, bonding curve và LP của token. |
-| `skills/report-writing/` | Báo cáo bốn nền tảng, tác động/CVSS, request tái hiện và văn phong dễ đọc. |
 | `skills/triage-validation/` | Bộ bảy câu hỏi, bốn cửa xác minh, trường hợp loại hoặc phải chứng minh chuỗi. |
 | `skills/credential-attack/` | Phương pháp bốn giai đoạn, chọn mode, rủi ro lockout và phạm vi cho phép password spray. |
 | `skills/client-reverse/` | Hiểu ký request/token anti-bot từ request thật, cô lập dữ liệu ký, hook fetch/XHR và giải rối mã. |
-| `skills/mobile-pentest/` | Quan sát lưu lượng trước, dịch ngược APK/IPA, endpoint/secret, deeplink/activity, WebView và pinning. |
-| `skills/cicd-security/` | Expression/argument injection GitHub Actions, secret, runner tự quản, OIDC và chuỗi cung ứng. |
 | `skills/graphql-audit/` | Schema/field suggestion, batch/alias, quyền đối tượng/field, injection và giới hạn độ sâu/tải. |
 | `skills/argus/` | Bộ scanner CORS, CRLF/Host, NoSQL, JWT, OOB và tình huống red-team LLM. |
-| `skills/mcp-server-audit/` | Mô tả tool độc hại, tham số tới sink path/lệnh/HTTP/SQL, duyệt hành động, secret ở kết quả và transport. |
-| `skills/cloud-pentest/` | Sau khi có quyền được cấp: IAM, nâng quyền, metadata, STS/impersonation, storage, secret và bằng chứng tác động. |
-| `skills/llm-redteam/` | Prompt injection, chỉ dẫn gián tiếp, rò dữ liệu, công cụ mã và các nhóm agent theo quy ước repo. |
 | `skills/agentic-app-audit/` | Kiểm tra sản phẩm agent đang chạy: quyền tool, memory chéo tài khoản, confused deputy và xác nhận hành động. |
 
 ## Command: điểm gọi tác vụ
@@ -212,7 +204,7 @@ Các script Python/shell nằm trong `poirot/tools/`. Command là hướng dẫn
 
 ## Nguồn tra cứu bên ngoài
 
-`poirot/wordlists/REFERENCES.md` chỉ tới SecLists, OneListForAll, fuzz4bounty, PayloadsAllTheThings. `skills/security-arsenal/REFERENCES.md` gom phương pháp, writeup, dork, xác minh key và tài nguyên AI. `METHODOLOGY_CHEATSHEET.md` là bảng nhanh theo nhóm lỗi từ HowToHunt/HolyTips/AllAboutBugBounty/KingOfBugBountyTips. Tên/path nguồn cũ wordlists/ ở gốc có thể tương ứng poirot/wordlists/ trong bố trí hiện tại.
+`poirot/wordlists/REFERENCES.md` chỉ tới SecLists, OneListForAll, fuzz4bounty, PayloadsAllTheThings. `skills/security-arsenal/REFERENCES.md` gom phương pháp, writeup, dork, xác minh key và tài nguyên AI. `skills/security-arsenal/METHODOLOGY_CHEATSHEET.md` là bảng nhanh theo nhóm lỗi từ HowToHunt/HolyTips/AllAboutBugBounty/KingOfBugBountyTips.
 
 ## MCP và bộ nhớ
 

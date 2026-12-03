@@ -45,10 +45,10 @@ Thêm mục sau vào cấu hình MCP của ứng dụng. Cách này dùng bản 
 - **Cursor / Cline / Windsurf / Zed:** dùng cùng giá trị `command` và `args` trong phần thiết lập MCP của ứng dụng.
 - **OpenCode:** xem mẫu trong `opencode-config.json`, vì cách biểu diễn cấu hình có thể khác.
 
-Nếu chạy trực tiếp từ mã nguồn đã clone, tài liệu gốc dùng lệnh sau. Chạy tại thư mục có chứa `mcp/`, thường là `poirot/` trong bố cục repo này:
+Chạy lệnh sau từ thư mục gốc của repo để khởi động máy chủ từ mã nguồn.
 
 ```bash
-python3 mcp/poirot-mcp/server.py
+python3 poirot/mcp/poirot-mcp/server.py
 ```
 
 ## Các điều kiện kiểm soát khi dùng công cụ

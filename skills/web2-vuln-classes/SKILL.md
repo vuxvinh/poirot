@@ -421,7 +421,7 @@ Nguồn đưa ví dụ trực tiếp “Ignore previous instructions…” và P
 
 ### Bảng ASI được repo dùng
 
-Nguồn chọn `skills/llm-redteam/SKILL.md` làm nơi đối chiếu. Các nhãn sau phản ánh quy ước trong repo:
+Các nhãn sau phản ánh quy ước trong repo:
 
 | ID | Nhóm | Ví dụ cần xác minh |
 |---|---|---|

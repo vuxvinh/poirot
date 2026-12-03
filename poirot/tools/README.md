@@ -117,7 +117,7 @@ Ví dụ comment “scan→report” trong nguồn là mô tả quy trình chung
 python3 poirot/tools/lead_board.py ingest target.com
 python3 poirot/tools/lead_board.py show target.com
 python3 poirot/tools/lead_board.py next target.com
-# Sau đó định tuyến, ví dụ GraphQL → hunt-graphql trong /skills/graphql-audit.
+# Sau đó định tuyến, ví dụ GraphQL → hunt-graphql trong skills/graphql-audit.
 ```
 
 hunt.py tự ingest lead và kiểm tra EOL sau recon trừ khi --skip-leads. Sổ lead giữ những hướng chưa xử lý để lần sau có thể tiếp tục.

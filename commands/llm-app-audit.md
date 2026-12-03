@@ -9,7 +9,7 @@ Kiểm tra sản phẩm AI agent thông qua giao diện/tính năng đang hoạt
 ## Khi nào dùng
 
 - Mục tiêu là trợ lý có công cụ đặt chỗ, email, thanh toán, file/RAG hoặc duyệt web.
-- Bạn tương tác được với sản phẩm nhưng không xem được mã/cấu hình máy chủ MCP. Nếu kiểm tra phần triển khai MCP, dùng `/mcp` cùng `skills/mcp-server-audit` theo cách nguồn hướng dẫn.
+- Bạn tương tác được với sản phẩm nhưng không xem được mã/cấu hình máy chủ MCP.
 - Nếu chỉ kiểm tra hành vi văn bản của ô chat, dùng `/llm-redteam`.
 
 ## Những gì cần quan sát
@@ -30,7 +30,7 @@ Các ID ASI dưới phản ánh quy ước trong repo:
 ```bash
 poirot/tools/llm_redteam.py --url <endpoint> --category excessive-agency --json   # Phép thử lạm dụng tool.
 poirot/tools/oob_listener.py --listen                                             # Đối chiếu việc tool thực sự truy cập ra ngoài.
-tools/verifiers/ (xss)                                                      # Xác minh XSS do đầu ra không an toàn tại nơi xử lý cuối.
+poirot/tools/verifiers/ (xss)                                                      # Xác minh XSS do đầu ra không an toàn tại nơi xử lý cuối.
 ```
 
 ## Chuyển kết quả thành báo cáo

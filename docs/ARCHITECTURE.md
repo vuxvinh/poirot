@@ -14,8 +14,8 @@
 python -m poirot hunt <mục-tiêu>
   → poirot/__main__.py
   → poirot/engine.py: main() → cmd_hunt()
-      → tools/recon_engine.sh
-      → tools/vuln_scanner.sh (khi có dữ liệu recon)
+      → poirot/tools/recon_engine.sh
+      → poirot/tools/vuln_scanner.sh (khi có dữ liệu recon)
       → brain.py: interpret_scan() hoặc analyze_recon()
 ```
 

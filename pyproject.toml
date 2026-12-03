@@ -20,7 +20,7 @@ poirot = "poirot.__main__:main"
 poirot-agent = "poirot.__main__:agent_main"
 
 [tool.setuptools]
-license-files = ["LICENSE", "LICENSES/*.txt"]
+license-files = ["LICENSES/*.txt"]
 
 [tool.setuptools.packages.find]
 where = ["."]

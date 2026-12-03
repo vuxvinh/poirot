@@ -1,6 +1,6 @@
 ---
 name: bug-bounty
-description: "Skill tổng hợp quy trình bug bounty: recon, học mục tiêu, kiểm tra nhóm lỗi Web2/Web3/AI, tìm chuỗi, xác minh và viết báo cáo. Có bảng biến thể, grep theo ngôn ngữ, PoC, CVSS và checklist trước gửi. Bản gốc ở gốc repo có nội dung/ánh xạ ASI cũ hơn skill chuyên biệt."
+description: "Skill tổng hợp quy trình bug bounty: recon, học mục tiêu, kiểm tra nhóm lỗi Web2/Web3/AI, tìm chuỗi, xác minh và viết báo cáo. Có bảng biến thể, grep theo ngôn ngữ, PoC, CVSS và checklist trước gửi."
 ---
 
 # Quy trình tổng thể để tìm và báo cáo lỗi
@@ -644,7 +644,7 @@ SeLeCt * FrOm uSeRs
 
 ### Bảng ASI trong bản tổng hợp gốc
 
-Tệp SKILL.md ở gốc dùng cách gán ID cũ khác với bảng ở skills/llm-redteam/SKILL.md. Dưới đây giữ nội dung của tệp gốc để bạn đối chiếu, không coi hai bảng là cùng một phiên bản tiêu chuẩn.
+Bảng dưới đây dùng cách gán ID của tài liệu gốc.
 
 | ID nguồn | Nhóm | Cần kiểm tra |
 |---|---|---|
@@ -698,7 +698,7 @@ Ví dụ minh họa frontend dùng Content-Length còn backend kết thúc ở c
 - [ ] Tên branch/tag có đi vào build command như cú pháp shell thay vì dữ liệu không?
 - [ ] OIDC token của runner có bị lấy và dùng vượt quyền không?
 
-Đây là năm hướng trong tệp tổng hợp gốc. Đọc skills/cicd-security/SKILL.md để có bộ kiểm tra mở rộng; cảnh báo cấu hình vẫn cần đường nguồn dữ liệu→thực thi→quyền thật để kết luận.
+Đây là năm hướng trong tệp tổng hợp gốc. Cảnh báo cấu hình vẫn cần đường nguồn dữ liệu→thực thi→quyền thật để kết luận.
 
 ## SSTI
 

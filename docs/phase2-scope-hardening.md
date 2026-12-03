@@ -12,8 +12,8 @@ Bản gốc đặt mục tiêu: **lưu lượng ngoài phạm vi do poirot Deskt
 Desktop
   → run_agent_hunt()          (agent.py:1662)
   → ToolDispatcher.dispatch() (agent.py:578)
-  → AutopilotGuard.check_request()  (memory/audit_log.py:313)
-  → ScopeChecker.explain()    (tools/scope_checker.py:357)
+  → AutopilotGuard.check_request()  (poirot/memory/audit_log.py:313)
+  → ScopeChecker.explain()    (poirot/tools/scope_checker.py:357)
   → thực thi công cụ
 ```
 
@@ -41,7 +41,7 @@ Quyết định phạm vi dùng một hàm chung: **`ScopeChecker.explain()`**. 
    +--------------------+--------------------+
    | luồng agent       | luồng CLI           | luồng MCP
    v                    v                    v
-run_agent_hunt()   tools/hunt.py main()  mcp server tools
+run_agent_hunt()   poirot/tools/hunt.py main()  mcp server tools
    |                    | set_scope_checker()  | POLICY.set_scope()
    v                    v                    v
 ToolDispatcher     run_recon/run_vuln_   adapters.run_recon/run_hunt
@@ -50,14 +50,14 @@ ToolDispatcher     run_recon/run_vuln_   adapters.run_recon/run_hunt
    +--------------------+--------------------+
                         v
               ScopeChecker.explain() / is_in_scope() / filter_file()
-                        (tools/scope_checker.py)
+                        (poirot/tools/scope_checker.py)
 ```
 
 ### Luồng agent mà desktop sử dụng
 
 `run_agent_hunt() → ToolDispatcher.dispatch() → AutopilotGuard.check_request()`. Scope là cửa kiểm tra số 0, chặn cứng trước circuit breaker và chính sách HTTP method. Không truyền `ScopeChecker` thì chặn toàn bộ. Dispatcher còn lấy `Host:` thật trong tệp request sqlmap để kiểm tra, và lọc lại các tệp URL recon trước khi scanner đọc.
 
-### Luồng CLI: `python3 tools/hunt.py`
+### Luồng CLI: `python3 poirot/tools/hunt.py`
 
 `main()` tạo `_SCOPE_CHECKER` dùng chung cho tiến trình từ `--scope-domain`/`--scope-exclude`. Các hàm `run_recon`, `run_vuln_scan`, `run_graphql_audit`, `run_cve_hunt`, `run_zero_day_fuzzer` kiểm tra mục tiêu gốc **trước khi tạo tiến trình con**, rồi lọc URL recon trước khi quét.
 
@@ -69,7 +69,7 @@ Nếu người vận hành không cấu hình scope, CLI vẫn giữ hành vi c�
 
 `PolicyEngine` kiểm tra mục tiêu gốc và yêu cầu phê duyệt. `set_scope` xử lý `ScopeError` bằng cách từ chối cấu hình nguy hiểm. `authorize_url` đã được sửa để truyền đúng `scope_checker=` vào guard và đọc `result["decision"]`, nhờ đó cửa yêu cầu duyệt HTTP method thực sự có hiệu lực.
 
-`adapters.run_recon`/`run_hunt` chặn mục tiêu gốc ngoài phạm vi trước khi chạy scanner, đồng thời lọc URL do recon tìm được. Trong thời gian gọi `hunt_target`, `run_hunt` cài checker dùng chung vào `tools/hunt.py` bằng `set_scope_checker` rồi khôi phục lại sau đó. Nhờ vậy, nếu `hunt_target` tự chạy lại recon, lượt recon mới cũng chịu kiểm soát; tránh tình trạng lọc xong rồi bị ghi thêm URL ngoài phạm vi trở lại.
+`adapters.run_recon`/`run_hunt` chặn mục tiêu gốc ngoài phạm vi trước khi chạy scanner, đồng thời lọc URL do recon tìm được. Trong thời gian gọi `hunt_target`, `run_hunt` cài checker dùng chung vào `poirot/tools/hunt.py` bằng `set_scope_checker` rồi khôi phục lại sau đó. Nhờ vậy, nếu `hunt_target` tự chạy lại recon, lượt recon mới cũng chịu kiểm soát; tránh tình trạng lọc xong rồi bị ghi thêm URL ngoài phạm vi trở lại.
 
 ### HTTP client của dự án
 
@@ -92,7 +92,7 @@ Quy tắc khớp theo hậu tố có ranh giới, không tìm chuỗi con: `evil
 
 Cổng và đường dẫn chỉ **thu hẹp** quyền. Quy tắc không ghi cổng/đường dẫn thì không hạn chế hai thành phần đó.
 
-Cấu hình nguy hiểm bị từ chối ngay bằng `ScopeError`: wildcard trên public suffix như `*.com`/`*.co.uk`, wildcard một nhãn như `*.internal`, dấu `*` đứng riêng hoặc đặt sai chỗ. Ba điểm tạo checker trong sản phẩm — CLI `agent.py`, CLI `tools/scope_checker.py` và MCP `PolicyEngine.set_scope` — đều bắt lỗi này và từ chối thay vì để chương trình văng lỗi.
+Cấu hình nguy hiểm bị từ chối ngay bằng `ScopeError`: wildcard trên public suffix như `*.com`/`*.co.uk`, wildcard một nhãn như `*.internal`, dấu `*` đứng riêng hoặc đặt sai chỗ. Ba điểm tạo checker trong sản phẩm — CLI `agent.py`, CLI `poirot/tools/scope_checker.py` và MCP `PolicyEngine.set_scope` — đều bắt lỗi này và từ chối thay vì để chương trình văng lỗi.
 
 ## Chuẩn hóa đầu vào và ngăn cách viết lách luật
 
@@ -157,7 +157,7 @@ Cả đường model gọi tool (`agent.py:1421`) và đường dự phòng đ�
 
 - **Scanner bên ngoài chưa kiểm tra lại scope cho từng request.** Binary và pipeline bash (`recon_engine.sh`, `vuln_scanner.sh`, nuclei/sqlmap/httpx) nhận mục tiêu gốc đã được kiểm tra và danh sách URL đã lọc. Sau đó chúng có thể tự xử lý redirect và gửi request mà không hỏi lại `ScopeChecker`. Điều được bảo đảm ở lớp tích hợp này là host **khởi đầu** được phép; chưa phải mọi bước chuyển hướng bên trong scanner. Chạy bash trực tiếp nằm ngoài giao diện MVP.
 - **Chưa truyền checker tới mọi scanner Python độc lập.** `safe_urlopen(scope_checker=...)` đã hỗ trợ scope của redirect, nhưng một số script độc lập gọi nó mà không truyền checker. Không thể coi có helper là mọi nơi đã được bảo vệ.
-- **Gọi thủ công bên dưới guard.** Import thẳng scanner, chạy bash bằng tay hoặc gọi `tools/hunt.py` không có `--scope-domain` vẫn có thể chạy theo hành vi cũ; CLI in cảnh báo. Desktop không đưa các đường này ra giao diện, mà dùng `run_agent_hunt()` với mặc định chặn khi thiếu scope. CLI/MCP đã được siết mục tiêu gốc và lọc recon trong giai đoạn này nhưng vẫn ngoài cam kết MVP nêu trên.
+- **Gọi thủ công bên dưới guard.** Import thẳng scanner, chạy bash bằng tay hoặc gọi `poirot/tools/hunt.py` không có `--scope-domain` vẫn có thể chạy theo hành vi cũ; CLI in cảnh báo. Desktop không đưa các đường này ra giao diện, mà dùng `run_agent_hunt()` với mặc định chặn khi thiếu scope. CLI/MCP đã được siết mục tiêu gốc và lọc recon trong giai đoạn này nhưng vẫn ngoài cam kết MVP nêu trên.
 - **DNS rebinding chưa được giải quyết.** Danh sách cho phép theo tên không ngăn tên miền đổi IP theo thời gian; chương trình cấp phạm vi theo IP nên dùng CIDR.
 - **IDN/Unicode:** phải khai báo dạng punycode; hostname Unicode thô bị từ chối theo thiết kế.
 

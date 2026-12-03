@@ -38,7 +38,7 @@ Công cụ gửi các giá trị `Origin` đã chuẩn bị và đọc `Access-C
 - **Nghiêm trọng (Critical):** máy chủ chấp nhận origin của người tấn công, đồng thời trả `ACAC: true`, cho phép đọc dữ liệu tài khoản qua yêu cầu có cookie từ nguồn khác.
 - **Cao (High):** máy chủ tin cậy origin `null` và cho phép gửi thông tin xác thực.
 - **Trung bình (Medium):** máy chủ trả lại origin nhưng không cho phép thông tin xác thực; vẫn cần kiểm tra trường hợp xác thực bằng token không nằm trong cookie, hoặc tin cậy kết nối bị hạ xuống HTTP.
-- Công cụ còn kiểm tra quy tắc so khớp tên miền quá rộng, như `target.com.evil` và `notarget.com`, cùng việc tin cậy tên miền con. Hướng cuối có thể kết hợp với [chiếm quyền tên miền con](../../../commands/takeover.md).
+- Công cụ còn kiểm tra quy tắc so khớp tên miền quá rộng, như `target.com.evil` và `notarget.com`, cùng việc tin cậy tên miền con. Hướng cuối có thể kết hợp với [chiếm quyền tên miền con](../../commands/takeover.md).
 
 Truyền `--cookie` của một phiên còn hiệu lực khi kiểm tra khả năng đọc dữ liệu có xác thực. Kết quả đáng chú ý là dữ liệu thực sự đọc được bằng phiên đó.
 
@@ -136,7 +136,7 @@ Xem thêm [web2-vuln-classes, phần 11](../web2-vuln-classes/SKILL.md) và [nh�
 ## Kết hợp nhiều lỗi để chứng minh tác động
 
 - Đọc dữ liệu qua CORS có xác thực → lấy CSRF token, dữ liệu cá nhân hoặc khóa API → kiểm tra khả năng chiếm tài khoản.
-- CORS tin cậy tên miền con → kết hợp với [chiếm quyền tên miền con](../../../commands/takeover.md) để chứng minh đọc dữ liệu có xác thực.
+- CORS tin cậy tên miền con → kết hợp với [chiếm quyền tên miền con](../../commands/takeover.md) để chứng minh đọc dữ liệu có xác thực.
 - Token JWT giả mạo bằng `--alg-none`/`--confuse` và `--set role=admin` → nâng quyền → kiểm tra IDOR.
 - Blind SSRF được xác nhận bằng `/oob` → truy cập metadata đám mây → chứng minh thông tin xác thực bị lộ.
 - Chèn chỉ dẫn gián tiếp vào LLM → IDOR của chatbot hoặc kênh gửi dữ liệu ra ngoài.

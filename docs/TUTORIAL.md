@@ -18,11 +18,10 @@ Python 3.10+, git và curl. Kiểm tra bằng `python3 --version`, `git --versio
 
 ```bash
 # Mở checkout poirot của bạn tại thư mục có pyproject.toml.
-cd poirot
 python -m pip install -e .
 ```
 
-Trình cài sao chép skills, commands, agents vào `~/.claude/`. Lần mở Claude Code sau sẽ có các lệnh /recon, /hunt, /validate, /report.
+Để tích hợp các lệnh slash vào môi trường trợ lý, xem [hướng dẫn cài đặt](SETUP.md).
 
 <a id="b-verify-the-arsenal-15-sec"></a>
 
@@ -33,22 +32,6 @@ bash poirot/tools/external_arsenal.sh
 ```
 
 Danh mục khoảng 50 công cụ cho biết đã có hay chỉ có gợi ý cài. Dòng chưa cài không tự làm toàn bài demo bị chặn.
-
-<a id="c-start-the-vulnerable-demo-target-10-sec"></a>
-
-## C. Mở demo — khoảng 10 giây
-
-Chạy ở terminal thứ hai:
-
-```bash
-python3 serve.py
-```
-
-```
-  Serving on http://127.0.0.1:8080  (Ctrl+C to stop)
-```
-
-Mở `http://127.0.0.1:8080/` để xem trang poirot.test — Personal Security Lab. Máy chủ chỉ bind 127.0.0.1. `POIROT_QUIET=1`, mặc định trong serve.py theo bài, ẩn banner; đặt biến bằng `0` nếu muốn thấy banner khi ghi hình.
 
 <a id="d-recon-60-sec"></a>
 
@@ -197,23 +180,12 @@ Theo bài, công cụ tạo khung tại `findings/<vuln>-<endpoint>.md` và đi�
 /report
 ```
 
-Đưa khung ở bước F cho /report, chọn HackerOne để dùng mẫu. Nội dung cần có tiêu đề, tóm tắt, các bước, tác động, cách sửa, vector và tham khảo theo report-writing. Đường CLI một lần trong bài là mở bản nháp để hoàn thiện:
+Đưa khung ở bước F cho /report, chọn HackerOne để dùng mẫu. Nội dung cần có tiêu đề, tóm tắt, các bước, tác động, cách sửa, vector và tham khảo. Đường CLI một lần trong bài là mở bản nháp để hoàn thiện:
 
 ```bash
 # Dùng khung làm bản nháp, rồi rà lại văn phong/bằng chứng ở /report.
 $EDITOR findings/sensitive-disclosure-env.md
 ```
-
-<a id="h-tear-down-5-sec"></a>
-
-## H. Dừng demo — khoảng 5 giây
-
-```bash
-# Trong terminal chạy server:
-Ctrl+C
-```
-
-Dừng tiến trình máy chủ. Bài mô tả demo không lưu trạng thái riêng; chạy lại serve.py để lặp bài khi cần.
 
 <a id="recap-—-the-6-step-loop-youll-use-on-real-targets"></a>
 

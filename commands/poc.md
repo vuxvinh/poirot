@@ -4,7 +4,7 @@ description: "Đóng gói bằng chứng tái hiện: request/response, curl, HA
 
 # /poc
 
-Tạo một gói bằng chứng có thể tái hiện thay vì chỉ ghi “đã thấy lỗi”: request cụ thể, response tương ứng, curl dùng lại, HAR để mở trong Burp/DevTools, ảnh tùy chọn và đoạn `evidence.md` cho báo cáo. Đây là dữ liệu mà `skills/report-writing` và `commands/report.md` cần dùng.
+Tạo một gói bằng chứng có thể tái hiện thay vì chỉ ghi “đã thấy lỗi”: request cụ thể, response tương ứng, curl dùng lại, HAR để mở trong Burp/DevTools, ảnh tùy chọn và đoạn `evidence.md` cho báo cáo. Đây là dữ liệu mà `commands/report.md` cần dùng.
 
 ## Cách dùng
 
