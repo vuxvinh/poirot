@@ -17,7 +17,9 @@ python -m poirot --version
 
 Hai lệnh trên dùng thư viện chuẩn, không gọi AI hay chạy quét. Trên Windows, nếu máy sử dụng Python Launcher, có thể thay `python` bằng `py`.
 
-Để cài thư viện cần thiết và tạo lệnh `poirot` trong môi trường riêng:
+### Cài trong môi trường riêng
+
+Trên Windows PowerShell, cài và chạy poirot trong môi trường Python riêng bằng các lệnh sau.
 
 ```powershell
 python -m venv .venv
@@ -58,9 +60,10 @@ Recon và scanner dùng Bash cùng các công cụ ngoài như subfinder, httpx,
 ## Cấu trúc thư mục
 
 ```text
-poirot/
+poirot-main/
 ├── README.md             # Giới thiệu và cách chạy
 ├── pyproject.toml        # Tên package, dependencies, lệnh CLI
+├── LICENSE               # Giấy phép MIT
 ├── poirot/               # Package chính, CLI, agent và các công cụ
 │   ├── engine.py         # Phân tích lệnh và điều phối CLI
 │   ├── brain.py          # Kết nối và phân tích bằng AI
@@ -73,13 +76,10 @@ poirot/
 ├── commands/             # Hướng dẫn lệnh slash cho agent
 ├── skills/               # Kiến thức và phương pháp cho agent
 ├── rules/                # Quy tắc kiểm thử và báo cáo
-├── hooks/                # Cấu hình hook của môi trường agent
 ├── scripts/              # Script tiện ích
 ├── docs/                 # Hướng dẫn và tài liệu kỹ thuật
 │   └── reference/        # Tài liệu tham khảo
 ├── tests/                # Kiểm thử
-├── LICENSES/             # Các tệp giấy phép
+├── SKILL.md              # Hướng dẫn tổng quan cho agent
 └── AGENTS.md             # Quy ước dành cho trợ lý làm việc trong repo
 ```
-
-Mã thực thi nằm trong `poirot/`; `commands/` và `skills/` chứa hướng dẫn cho môi trường AI. Không tự động đăng ký các lệnh slash khi cài package Python.

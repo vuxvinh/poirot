@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "poirot - tro ly kiem thu bao mat bang AI"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { file = "LICENSES/UPSTREAM-MIT.txt" }
+license = { file = "LICENSE" }
 dependencies = ["requests>=2.32.3"]
 
 [project.optional-dependencies]
@@ -20,7 +20,7 @@ poirot = "poirot.__main__:main"
 poirot-agent = "poirot.__main__:agent_main"
 
 [tool.setuptools]
-license-files = ["LICENSES/*.txt"]
+license-files = ["LICENSE"]
 
 [tool.setuptools.packages.find]
 where = ["."]

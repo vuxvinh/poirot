@@ -1,5 +1,4 @@
-include README.md AGENTS.md CLAUDE.md SKILL.md
-recursive-include LICENSES *.txt
+include README.md AGENTS.md CLAUDE.md SKILL.md LICENSE
 recursive-include docs *.md *.json
 recursive-include commands *.md
 recursive-include skills *.md *.json *.py *.sh *.txt
