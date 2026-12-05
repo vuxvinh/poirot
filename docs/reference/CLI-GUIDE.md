@@ -145,7 +145,6 @@ Bạn chọn mục tiêu → recon thu dữ liệu → hunt kiểm tra → valid
 | poirot/mcp/ | Server repo và tích hợp Burp/Caido/HackerOne |
 | poirot/wordlists/ | Dữ liệu đường dẫn/tham số, nguồn tra cứu |
 | scripts/ | Dork runner và điều phối full hunt |
-| hooks/ | Hook theo mốc sự kiện của agent |
 | docs/ | Kỹ thuật nâng cao, auth, payload, hợp đồng, tutorial, kế hoạch và khảo sát engine |
 | poirot/engine.py | Giao diện dòng lệnh chạy độc lập |
 | poirot/brain.py | Lớp nhiều provider LLM |

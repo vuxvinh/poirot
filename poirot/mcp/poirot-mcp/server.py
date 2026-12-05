@@ -6,18 +6,18 @@ Cung cấp adapter để AI gọi engine nghiên cứu bug bounty hiện có; kh
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 from typing import Any
 
 _DIR = Path(__file__).resolve().parent
 _REPO = _DIR.parents[1]
-for p in (_DIR, _REPO):
+for p in (_REPO.parent, _DIR, _REPO):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
 from policy import PolicyEngine, denied_payload  # noqa: E402
+from poirot import __version__  # noqa: E402
 from redact import redact_obj  # noqa: E402
 import adapters  # noqa: E402
 
@@ -32,14 +32,6 @@ except ImportError as exc:  # pragma: no cover
     )
     raise SystemExit(2) from exc
 
-_VERSION = "0.1.0"
-try:
-    plugin = _REPO / ".claude-plugin" / "plugin.json"
-    if plugin.exists():
-        _VERSION = json.loads(plugin.read_text()).get("version", _VERSION)
-except Exception:
-    pass
-
 POLICY = PolicyEngine()
 
 mcp = MCPServer(
@@ -50,7 +42,7 @@ mcp = MCPServer(
         "for authorized security testing. Adapter over existing recon, hunt, "
         "validate, report, memory, and lead-board engines."
     ),
-    version=_VERSION,
+    version=__version__,
     instructions=(
         "Use for authorized bug-bounty research only. "
         "Always establish scope before active testing. "

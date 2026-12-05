@@ -3,7 +3,6 @@ recursive-include docs *.md *.json
 recursive-include commands *.md
 recursive-include skills *.md *.json *.py *.sh *.txt
 recursive-include rules *.md
-recursive-include hooks *.md *.json *.sh
 recursive-include scripts *.md *.py *.sh
 global-exclude __pycache__ *.py[cod] .env .env.*
 prune .venv

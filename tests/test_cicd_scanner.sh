@@ -1,11 +1,11 @@
 #!/bin/bash
 # =============================================================================
-# Kiểm thử tools/cicd_scanner.sh.
+# Kiểm thử poirot/tools/cicd_scanner.sh.
 # Cách dùng: bash tests/test_cicd_scanner.sh
 # =============================================================================
 
-SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-CICD_SCANNER="$SCRIPT_DIR/tools/cicd_scanner.sh"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CICD_SCANNER="$REPO_ROOT/poirot/tools/cicd_scanner.sh"
 PASS=0
 FAIL=0
 
@@ -28,8 +28,7 @@ fi
 # Test 2: --help phải kết thúc với mã 0.
 echo ""
 echo "[Test 2] --help exits 0"
-"$CICD_SCANNER" --help &>/dev/null
-if [ $? -eq 0 ]; then
+if bash "$CICD_SCANNER" --help &>/dev/null; then
     pass "--help exits 0"
 else
     fail "--help should exit 0"
@@ -38,7 +37,7 @@ fi
 # Test 3: không truyền đối số phải báo lỗi.
 echo ""
 echo "[Test 3] No arguments shows error"
-OUTPUT=$("$CICD_SCANNER" 2>&1) || true
+OUTPUT=$(bash "$CICD_SCANNER" 2>&1) || true
 if echo "$OUTPUT" | grep -q "No target specified"; then
     pass "Shows 'No target specified' error"
 else
@@ -48,7 +47,7 @@ fi
 # Test 4: phần hướng dẫn phải nêu định dạng URL.
 echo ""
 echo "[Test 4] Usage mentions URL format"
-HELP_OUTPUT=$("$CICD_SCANNER" --help 2>&1) || true
+HELP_OUTPUT=$(bash "$CICD_SCANNER" --help 2>&1) || true
 if echo "$HELP_OUTPUT" | grep -q "github.com"; then
     pass "Help mentions GitHub URL format"
 else
@@ -58,7 +57,7 @@ fi
 # Test 5: xử lý tùy chọn không được hỗ trợ.
 echo ""
 echo "[Test 5] Unknown option shows error"
-OUTPUT=$("$CICD_SCANNER" test/repo --invalid-flag 2>&1) || true
+OUTPUT=$(bash "$CICD_SCANNER" test/repo --invalid-flag 2>&1) || true
 if echo "$OUTPUT" | grep -q "Unknown option"; then
     pass "Shows 'Unknown option' error"
 else

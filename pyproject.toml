@@ -29,3 +29,6 @@ exclude = ["*.__pycache__*", "poirot.recon*", "poirot.findings*", "poirot.report
 
 [tool.setuptools.package-data]
 poirot = ["**/*.md", "**/*.py", "**/*.sh", "**/*.js", "**/*.json", "**/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
